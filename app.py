@@ -113,4 +113,4 @@ st.pyplot(fig)
 # 9. THÔNG TIN NGƯỜI TẠO
 st.divider()
 
-st.caption("Người thực hiện: HỌ VÀ TÊN - MSSV: MÃ SỐ SINH VIÊN")
+st.caption("Người thực hiện: LÂM THỊ THANH TUYỀN - 051308013090")
