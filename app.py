@@ -29,7 +29,7 @@ data = {
 df = pd.DataFrame(data)
 
 # 3. TÍNH ĐIỂM TỔNG KẾT
-df["Tong_ket"] = (
+df["Tổng kết"] = (
     0.2 * df["Chuyên cần"]
     + 0.3 * df["Giữa kỳ"]
     + 0.5 * df["Cuối kỳ"]
@@ -70,17 +70,17 @@ st.subheader("Thống kê kết quả học tập")
 diem_tb = df["Tổng kết"].mean()
 sv_cao_nhat = df.loc[df["Tổng kết"].idxmax()]
 sv_thap_nhat = df.loc[df["Tổng kết"].idxmin()]
-so_sv_dat = (df["Tong_ket"] >= 5).sum()
+so_sv_dat = (df["Tổng kết"] >= 5).sum()
 
 col1, col2, col3, col4 = st.columns(4)
 
 col1.metric("Điểm trung bình", round(diem_tb, 2))
 col2.metric("Số sinh viên đạt", so_sv_dat)
-col3.metric("Điểm cao nhất", sv_cao_nhat["Tong_ket"])
-col4.metric("Điểm thấp nhất", sv_thap_nhat["Tong_ket"])
+col3.metric("Điểm cao nhất", sv_cao_nhat["Tổng kết"])
+col4.metric("Điểm thấp nhất", sv_thap_nhat["Tổng kết"])
 
-st.write("Sinh viên cao nhất:", sv_cao_nhat["Ho_ten"])
-st.write("Sinh viên thấp nhất:", sv_thap_nhat["Ho_ten"])
+st.write("Sinh viên cao nhất:", sv_cao_nhat["Họ và tên"])
+st.write("Sinh viên thấp nhất:", sv_thap_nhat["Họ và tên"])
 
 # 7. CHỌN SINH VIÊN
 st.subheader("Tra cứu điểm sinh viên")
@@ -92,7 +92,7 @@ ten_sv = st.selectbox(
 
 sv = df[df["Họ và tên"] == ten_sv].iloc[0]
 
-st.write("Họ và tên:", sv["Hoj và tên"])
+st.write("Họ và tên:", sv["Họ và tên"])
 st.write("Điểm chuyên cần:", sv["Chuyên cần"])
 st.write("Điểm giữa kỳ:", sv["Giữa kỳ"])
 st.write("Điểm cuối kỳ:", sv["Cuối kỳ"])
@@ -102,7 +102,7 @@ st.write("Xếp loại:", sv["Xếp loại"])
 # 8. BIỂU ĐỒ
 fig, ax = plt.subplots(figsize=(12, 6))
 
-ax.bar(df["Ho_ten"], df["Tong_ket"])
+ax.bar(df["Họ và tên"], df["Tổng kết"])
 
 ax.set_title("Điểm tổng kết của 10 sinh viên")
 ax.set_xlabel("Họ tên sinh viên")
