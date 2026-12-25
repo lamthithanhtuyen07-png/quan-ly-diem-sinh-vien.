@@ -121,4 +121,4 @@ st.pyplot(fig)
 # 9. THÔNG TIN NGƯỜI TẠO
 st.divider()
 
-st.caption("Người thực hiện: Nguyễn Bảo Trâm - 05138010600")
+st.caption("Người thực hiện: Lâm Thị Thanh Tuyền - 051308013090")
